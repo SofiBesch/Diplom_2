@@ -8,7 +8,7 @@ import ru.praktikum.tests.models.Order;
 import static io.restassured.RestAssured.given;
 
 public class OrderApi {
-    private static final String BASE_URL = "https://stellarburgers.nomoreparties.site";
+    private static final String BASE_URL = "https://stellarburgers.education-services.ru/";
     private static final String ORDERS_ENDPOINT = "/api/orders";
 
     @Step("Создание заказа")
@@ -36,7 +36,6 @@ public class OrderApi {
                 .header("Content-type", "application/json")
                 .header("Authorization", accessToken)
                 .baseUri(BASE_URL)
-                .body(accessToken)
                 .when()
                 .get(ORDERS_ENDPOINT);
 

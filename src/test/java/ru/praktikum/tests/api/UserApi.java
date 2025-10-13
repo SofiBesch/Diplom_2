@@ -8,7 +8,7 @@ import ru.praktikum.tests.models.UserCredentials;
 import static io.restassured.RestAssured.given;
 
 public class UserApi {
-    private static final String BASE_URL = "https://stellarburgers.nomoreparties.site";
+    private static final String BASE_URL = "https://stellarburgers.education-services.ru/";
     private static final String CREATE_USER_ENDPOINT = "/api/auth/register";
     private static final String LOGIN_USER_ENDPOINT = "/api/auth/login";
     private static final String USER_ENDPOINT = "/api/auth/user";
@@ -41,8 +41,8 @@ public class UserApi {
     public static Response deleteUser(String accessToken){
         return given()
                 .header("Content-type", "application/json")
+                .header("Authorithation", accessToken)
                 .baseUri(BASE_URL)
-                .body(accessToken)
                 .when()
                 .delete(USER_ENDPOINT);
     }
